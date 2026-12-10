@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 2$ and let $C_N$ be the directed cycle $1\\to 2\\to\\cdots\\to N\\to 1$. The graph $G$ consists of $C_N$ and a nonempty set $F$ of distinct additional arcs. Self-loops are permitted.",
+      "id": "spanning-cycle-and-extra-arcs",
+      "lean_fragment": "  ∀ (n : ℕ) (extra : Finset (Fin (n + 1) × Fin (n + 1))),\n    0 < n → extra.Nonempty →\n    (∀ edge ∈ extra, ¬ SpectralAngleDeficits.cycleArc edge.1 edge.2) →\n    condition n extra → SpectralAngleDeficits.fullExactAngles extra",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an additional arc $e=(u\\to v)$, adjoining $e$ to the directed path from $v$ to $u$ along $C_N$ forms a cycle of length $\\ell_e<N$. Use the path of length zero for a loop.",
+      "id": "return-path-and-deficit",
+      "lean_fragment": "/-- The deficit of the cycle formed by an extra edge and the path back along the spanning cycle. -/\ndef SpectralAngleDeficits.deficit {n : ℕ} (edge : Fin (n + 1) × Fin (n + 1)) : ℕ :=\n  n - ((edge.1.val + (n + 1) - edge.2.val) % (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The greatest common divisor of the deficits satisfies $d\\mid N$.",
+      "id": "gcd-divisibility",
+      "lean_fragment": "/-- The gcd of the deficits divides the order if and only if every common divisor does. -/\ndef SpectralAngleDeficits.gcdCondition (n : ℕ)\n    (extra : Finset (Fin (n + 1) × Fin (n + 1))) : Prop :=\n  ∀ d : ℕ, (∀ edge ∈ extra, d ∣ SpectralAngleDeficits.deficit edge) → d ∣ n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $m$ of distinct deficits satisfies $m>\\left\\lfloor (N-1)/\\nu(N)\\right\\rfloor$.",
+      "id": "distinct-deficit-threshold",
+      "lean_fragment": "/-- The paper's threshold for the number of distinct deficits. -/\ndef SpectralAngleDeficits.countCondition (n : ℕ)\n    (extra : Finset (Fin (n + 1) × Fin (n + 1))) : Prop :=\n  ∃ q : ℕ, 0 < q ∧ ¬ (q ∣ n + 1) ∧ (∀ k : ℕ, 0 < k → k < q → k ∣ n + 1) ∧\n    n / q < (extra.image SpectralAngleDeficits.deficit).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exact support means $A_{vu}\\ne 0$ if and only if $u\\to v$ is an arc of $G$. Allowed nonzero weights may have either sign.",
+      "id": "exact-real-matrix-support",
+      "lean_fragment": "  ∀ θ : ℝ, 0 < θ → θ < Real.pi →\n    ∃ A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ,\n      (∀ dst src, A dst src ≠ 0 ↔ SpectralAngleDeficits.arc extra src dst) ∧\n      Complex.exp ((θ : ℂ) * Complex.I) ∈ spectrum ℂ (A.map (fun x => (x : ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Full realizability means that for every angle $0<\\theta<\\pi$ there exists a real matrix $A$ of exact support with $e^{i\\theta}\\in\\sigma(A)$, where $i$ is the imaginary unit and $\\sigma(A)$ is the complex spectrum.",
+      "id": "full-angular-realizability",
+      "lean_fragment": "/-- Each upper-half-plane spectral angle can be realised with all prescribed weights nonzero. -/\ndef SpectralAngleDeficits.fullExactAngles {n : ℕ}\n    (extra : Finset (Fin (n + 1) × Fin (n + 1))) : Prop :=\n  ∀ θ : ℝ, 0 < θ → θ < Real.pi →\n    ∃ A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ,\n      (∀ dst src, A dst src ≠ 0 ↔ SpectralAngleDeficits.arc extra src dst) ∧\n      Complex.exp ((θ : ℂ) * Complex.I) ∈ spectrum ℂ (A.map (fun x => (x : ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When every prescribed edge must have nonzero weight, does at least one of these two tests still guarantee full spectral-angle realizability for every such graph?",
+      "id": "disjunction-of-universal-guarantees",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  SpectralAngleDeficits.guaranteesFullExactAngles SpectralAngleDeficits.gcdCondition ∨\n    SpectralAngleDeficits.guaranteesFullExactAngles SpectralAngleDeficits.countCondition",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f90bf3ba7c3805db541c35269a165e61c9bcf242",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target asks whether either deficit test guarantees all upper-half-plane spectral angles for every eligible graph with exact support. It explicitly separates the arithmetic premise, support equivalence and per-angle choice of a real matrix.",
+      "credit": "Jonas Michel, Fearghal O’Donncha and Biswajit Basu posed the extension question and proved the compatible-family guarantees. TrureTuring contributors supplied the six-cycle counterexample to both exact-support extensions.",
+      "motivation": "The spectral-angle guarantees of §5.2 use compatible matrices in which prescribed edge weights may vanish. Section 6 asks whether such conclusions extend when every prescribed edge must carry weight.",
+      "statement": "Section 5.2 gives two sufficient conditions for full spectral-angle realizability when permitted edge weights may vanish. For a finite directed graph with a chosen spanning directed cycle, consider the following tests.\n\n1. The greatest common divisor of the deficits satisfies $d\\mid N$.\n2. The number $m$ of distinct deficits satisfies $m>\\left\\lfloor (N-1)/\\nu(N)\\right\\rfloor$.\n\nWhen every prescribed edge must have nonzero weight, does at least one of these two tests still guarantee full spectral-angle realizability for every such graph? Full realizability means that for every angle $0<\\theta<\\pi$ there exists a real matrix $A$ of exact support with $e^{i\\theta}\\in\\sigma(A)$, where $i$ is the imaginary unit and $\\sigma(A)$ is the complex spectrum.",
+      "title": "Cycle-deficit guarantees for spectral angles with exact support"
+    },
+    "zh": {
+      "contribution": "Lean 将两条亏量条件各自写成对所有合格图的充分性命题，再问其中是否至少一条成立。每个角度可选取一张具有精确支撑的实矩阵。",
+      "credit": "Jonas Michel、Fearghal O’Donncha 和 Biswajit Basu 提出推广问题，并证明允许零边权的充分条件。TrureTuring 贡献者用六环反例否证两条精确支撑推广。",
+      "motivation": "论文第 5.2 节的谱角充分条件允许规定边权为零。第 6 节进一步询问，每条规定边都取非零权时，这些结论能否推广。",
+      "statement": "第 5.2 节允许规定边的权为零，并给出了谱角完全可实现的两条充分条件。对含有指定有向生成环的有限有向图，考虑以下条件。\n\n1. 亏量的最大公因数 $d$ 满足 $d\\mid N$。\n2. 不同亏量的个数 $m$ 满足 $m>\\left\\lfloor (N-1)/\\nu(N)\\right\\rfloor$。\n\n要求每条规定边的权都非零时，这两条条件中是否至少有一条仍能对所有这类图保证谱角完全可实现？完全可实现指对每个角度 $0<\\theta<\\pi$，都存在一张具有精确支撑的实矩阵 $A$，使得 $e^{i\\theta}\\in\\sigma(A)$，其中 $i$ 为虚数单位，$\\sigma(A)$ 为复谱。",
+      "title": "精确支撑下有向生成环的谱角亏量条件"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165651-F7EB-SpectralAngleDeficitGuaranteesExactSupport",
+  "review_scope": {
+    "boundary_cases": "An extra loop has return length zero and deficit N minus one. The count comparison is strict, the least nondivisor is positive, and the real-axis endpoints of the angle range are excluded.",
+    "correspondence": {
+      "conclusion": "The target is the disjunction of the universal gcd-based guarantee and the universal distinct-deficit guarantee. Each guarantee asserts a realizing exact-support matrix for every open upper-half-plane angle.",
+      "correspondence": "The identification N = n + 1 with zero-based labels gives the cycle, return path and graph domain. The universal gcd property, natural quotient and complexified spectrum preserve the remaining definitions.",
+      "definitions": "Deficits come from one extra arc with its forward return path on the chosen cycle. The exact support convention uses a nonzero real entry in row destination and column source precisely on an arc.",
+      "hypotheses": "Use any order N at least two, a selected directed spanning cycle and a nonempty set of extra arcs disjoint from the cycle, including possible loops. Each implication assumes its own arithmetic test.",
+      "reviewer": "site-review-CvvzA_GeTk-5U0Pt4sBY0MumAZ4Rss8JFEPuzwM_uZo",
+      "scope": "The original question’s two §5.2 sufficient conditions are tested directly for arbitrary graphs with a chosen spanning cycle. The registered scope leaves the §5.3 total-edge threshold, general angle classification and additional sign or magnitude limitations as separate questions.",
+      "source_statement": "The fixed v1 paper raises the exact support extension in §6, paragraph 6. This registered subquestion applies it to Proposition 5.2 and the distinct-deficit inequality S5.Ex150."
+    },
+    "dependencies": "The correspondence uses Definition 2.1, the least nondivisor from Proposition 4.6 and §5.2, and the exact support proposal in §6. The proof submission separately imports the fixed TrureTuring declaration.",
+    "domains": "Finite directed graphs with loops permitted, nonempty finite sets of prescribed extra arcs, real matrices and real radian angles strictly between zero and pi.",
+    "nonvacuity": "The six-cycle with returns from four and five to one satisfies the graph guards and both antecedents. For any eligible graph the support predicate alone is realized by unit arc weights.",
+    "preparer": "site-publication-f90bf3ba7c3805db541c35269a165e61c9bcf242",
+    "reviewer": "site-review-CvvzA_GeTk-5U0Pt4sBY0MumAZ4Rss8JFEPuzwM_uZo",
+    "source_sha256": "f652894cc838032743f580f192ddfc517d9cb88ee6d6b96d44221d213b4f1eee",
+    "target_digest": "8c04c7449d7fbd8ca4011853f10dd5a6d753386c32358d6d91cbb4adb8d7e204"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonas Michel",
+      "Fearghal O’Donncha",
+      "Biswajit Basu"
+    ],
+    "locator": "arXiv:2612.12926v1, §6, final paragraph on exact support, applied to the two deficit-based guarantees of §5.2. 第 6 节末段的精确支撑提问，限于第 5.2 节的两条亏量充分条件。",
+    "path": "README.md",
+    "prior_credit": "Michel, O’Donncha and Basu posed the extension question in §6 and proved the permissive-support guarantees in §5.2. Trureturing contributors give a six-vertex graph that meets both deficit conditions and excludes $\\pi/2$ under exact support. This answers the two deficit extensions negatively.",
+    "revision": "f90bf3ba7c3805db541c35269a165e61c9bcf242",
+    "sha256": "f652894cc838032743f580f192ddfc517d9cb88ee6d6b96d44221d213b4f1eee"
+  },
+  "source_digest": "f652894cc838032743f580f192ddfc517d9cb88ee6d6b96d44221d213b4f1eee",
+  "sources": {
+    "README.md": {
+      "sha256": "f652894cc838032743f580f192ddfc517d9cb88ee6d6b96d44221d213b4f1eee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Trigonometric\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs\n\n/-- The spanning directed cycle on zero-based vertices. -/\ndef SpectralAngleDeficits.cycleArc {n : ℕ} (src dst : Fin (n + 1)) : Prop :=\n  src.val + 1 = dst.val ∨ (dst = 0 ∧ src = Fin.last n)\n\n/-- An arc of the graph obtained by adding the prescribed extra edges. -/\ndef SpectralAngleDeficits.arc {n : ℕ} (extra : Finset (Fin (n + 1) × Fin (n + 1)))\n    (src dst : Fin (n + 1)) : Prop :=\n  SpectralAngleDeficits.cycleArc src dst ∨ (src, dst) ∈ extra\n\n/-- The deficit of the cycle formed by an extra edge and the path back along the spanning cycle. -/\ndef SpectralAngleDeficits.deficit {n : ℕ} (edge : Fin (n + 1) × Fin (n + 1)) : ℕ :=\n  n - ((edge.1.val + (n + 1) - edge.2.val) % (n + 1))\n\n/-- The gcd of the deficits divides the order if and only if every common divisor does. -/\ndef SpectralAngleDeficits.gcdCondition (n : ℕ)\n    (extra : Finset (Fin (n + 1) × Fin (n + 1))) : Prop :=\n  ∀ d : ℕ, (∀ edge ∈ extra, d ∣ SpectralAngleDeficits.deficit edge) → d ∣ n + 1\n\n/-- The paper's threshold for the number of distinct deficits. -/\ndef SpectralAngleDeficits.countCondition (n : ℕ)\n    (extra : Finset (Fin (n + 1) × Fin (n + 1))) : Prop :=\n  ∃ q : ℕ, 0 < q ∧ ¬ (q ∣ n + 1) ∧ (∀ k : ℕ, 0 < k → k < q → k ∣ n + 1) ∧\n    n / q < (extra.image SpectralAngleDeficits.deficit).card\n\n/-- Each upper-half-plane spectral angle can be realised with all prescribed weights nonzero. -/\ndef SpectralAngleDeficits.fullExactAngles {n : ℕ}\n    (extra : Finset (Fin (n + 1) × Fin (n + 1))) : Prop :=\n  ∀ θ : ℝ, 0 < θ → θ < Real.pi →\n    ∃ A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ,\n      (∀ dst src, A dst src ≠ 0 ↔ SpectralAngleDeficits.arc extra src dst) ∧\n      Complex.exp ((θ : ℂ) * Complex.I) ∈ spectrum ℂ (A.map (fun x => (x : ℂ)))\n\n/-- A condition guarantees full exact-support angular realisability for all the paper's graphs. -/\ndef SpectralAngleDeficits.guaranteesFullExactAngles\n    (condition : (n : ℕ) → Finset (Fin (n + 1) × Fin (n + 1)) → Prop) : Prop :=\n  ∀ (n : ℕ) (extra : Finset (Fin (n + 1) × Fin (n + 1))),\n    0 < n → extra.Nonempty →\n    (∀ edge ∈ extra, ¬ SpectralAngleDeficits.cycleArc edge.1 edge.2) →\n    condition n extra → SpectralAngleDeficits.fullExactAngles extra\n\n/-- Does either deficit-based guarantee of §5.2 extend to exact support as asked in §6? -/\ndef wishpool_target_prop : Prop :=\n  SpectralAngleDeficits.guaranteesFullExactAngles SpectralAngleDeficits.gcdCondition ∨\n    SpectralAngleDeficits.guaranteesFullExactAngles SpectralAngleDeficits.countCondition\n",
+    "state": "preparing",
+    "target_digest": "8c04c7449d7fbd8ca4011853f10dd5a6d753386c32358d6d91cbb4adb8d7e204"
+  },
+  "target_id": "proposition"
+}

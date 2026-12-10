@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At N = 2 the two directed cycle arcs are distinct and both loops remain available as extra arcs. Order one and empty collections of extra arcs are outside the stated domain.",
+      "clause": "spanning-cycle-and-extra-arcs",
+      "conclusion": "The successor relation and wrap-around arc encode exactly the selected spanning directed cycle. The union with extra defines precisely the graph whose full realizability is tested.",
+      "definitions": "Relabel a selected cycle in traversal order and use zero-based Fin (n + 1), where N equals n + 1. The graph is the union of the cycle arcs and the finite set of ordered pairs.",
+      "dependencies": "The representation uses Fin, Finset, and the successor and wrap-around equations. The paper uses the same cyclic numbering in §5.2.",
+      "hypotheses": "The guards are 0 < n, extra.Nonempty, and a disjointness condition on every edge of extra. A Finset ensures distinct arcs by construction.",
+      "nonvacuity": "For example, a directed two-cycle and a loop at either vertex satisfy the graph guards. Any graph with a chosen cycle can be represented by numbering that cycle in traversal order.",
+      "quantifiers": "Both implications range over every order N at least two and every nonempty set of arcs outside a selected spanning directed cycle.",
+      "scope_and_credit": "Michel, O’Donncha and Basu specify the spanning cycle, additional edges, and loop allowance in §5.2 and Proposition 5.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A loop gives step count zero, cycle length one and deficit N minus one. An arc of the selected cycle would give deficit zero and is excluded by the extra-arc guard.",
+      "clause": "return-path-and-deficit",
+      "conclusion": "The number computed by n minus the residue is N minus the one-edge cycle length, as in the aligned definition in the README and §5.2.",
+      "definitions": "The residue of source plus N minus destination modulo N is the number of forward steps from destination to source. Adding the extra arc gives the cycle length, so subtracting this length from N yields the frozen definition.",
+      "dependencies": "The modular expression counts steps in cycleArc with zero-based labels. Paper §5.2, displays S5.Ex139 and S5.Ex140, specifies the path, short cycle and deficit.",
+      "hypotheses": "Both endpoints lie in Fin N and the edge is outside the selected spanning cycle, so the step count is at most N minus two and the natural subtractions represent ordinary nonnegative differences.",
+      "nonvacuity": "In the cited six-cycle, returns from vertices four and five to vertex one have respective deficits two and one, both in the allowed range.",
+      "quantifiers": "Each allowed extra arc is assigned its deficit using its own source and destination and the same selected spanning cycle.",
+      "scope_and_credit": "This is the one-extra-arc deficit used by Michel, O’Donncha and Basu. Cycles involving multiple extra arcs are outside this statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Divisor zero has a false common-divisor antecedent on a positive deficit. Repeated occurrences of a deficit leave the gcd unchanged and gcd one divides every order.",
+      "clause": "gcd-divisibility",
+      "conclusion": "Every common divisor divides the order N, equivalently the gcd divides N. The whole-target implication uses this arithmetic fact as a sufficient-test hypothesis.",
+      "definitions": "For a nonempty finite family of positive deficits, all common divisors divide its gcd, which is itself a common divisor. That property equates the universal divisor formulation with gcd dividing N.",
+      "dependencies": "This row uses the standard universal property of the natural gcd and the already audited definition of deficit.",
+      "hypotheses": "The eligible graph has at least one extra arc and each of its deficits is positive. The predicate requires all of those deficits to be divisible by the proposed common divisor.",
+      "nonvacuity": "The six-cycle returns with deficits one and two give gcd one, which divides six. Thus the conditional test applies to a graph of the required type.",
+      "quantifiers": "For each eligible graph the Lean predicate quantifies over every natural number d with the property that it divides each extra-arc deficit.",
+      "scope_and_credit": "Proposition 5.2 of Michel, O’Donncha and Basu proves the implication for the paper’s compatible family. Section 6 motivates testing the same antecedent for exact support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality to the floor fails the strict condition. Different arcs can share a deficit and then add only one value to the image. The bound uses a positive denominator.",
+      "clause": "distinct-deficit-threshold",
+      "conclusion": "The strict comparison n / q < card of the deficit image is the condition that the distinct-deficit count exceeds the floor of (N minus one) divided by nu(N).",
+      "definitions": "The least positive nondivisor is nu(N). The image under deficit removes repeated values and its cardinality is the manuscript’s m, called r in §5.2. Natural division by q computes the stated floor.",
+      "dependencies": "The counting premise uses §5.2 display S5.Ex150 and the least-nondivisor definition from Proposition 4.6. The Lean operations are image, card and natural division.",
+      "hypotheses": "Order N is at least two. The witness q must be positive, fail to divide N, and satisfy the stated minimality property. Each extra arc is counted through its deficit value.",
+      "nonvacuity": "The least positive nondivisor exists since N plus one fails to divide positive N. At N = 6 it is four and two distinct deficits exceed the floor of five divided by four.",
+      "quantifiers": "For each eligible graph there is a positive q that fails to divide N and every positive k less than q divides N. The strict threshold is then tested on the image of the extra-arc set.",
+      "scope_and_credit": "The authors give this distinct-deficit test at the end of §5.2. Proposition 5.3 uses a separate bound on the total number of extra arcs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A diagonal entry is nonzero exactly when a loop is prescribed. Both signs are admitted on arcs, and zero occurs at exactly the nonedges.",
+      "clause": "exact-real-matrix-support",
+      "conclusion": "Every prescribed arc carries a nonzero entry and every other entry is zero. This equivalence is conjoined with the desired spectral membership for the same matrix.",
+      "definitions": "The matrix entry for an arc from u to v is row v, column u. The Lean formula A dst src ≠ 0 ↔ arc extra src dst enforces the same convention.",
+      "dependencies": "Section 2.1 fixes the row-destination convention for compatible matrices. The strengthening to nonzero on every prescribed arc comes from §6, paragraph 6.",
+      "hypotheses": "The matrix is real and the graph contains exactly the selected cycle plus the prescribed extra arcs. The exact support rule permits every nonzero real value on an arc.",
+      "nonvacuity": "For every eligible graph a matrix with entry one on each arc and zero on each nonedge meets the exact support constraint.",
+      "quantifiers": "For the realizing real matrix the support equivalence holds for every destination index and every source index, including equal indices.",
+      "scope_and_credit": "The paper proposes exact support in §6. The frozen test permits any nonzero magnitudes and signs, leaving separately constrained families to their own questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real-axis angles zero and pi are excluded. The angle pi over two is strictly inside the interval and corresponds to the unit eigenvalue i.",
+      "clause": "full-angular-realizability",
+      "conclusion": "Every angle in the open upper half-plane admits the indicated eigenvalue at unit radius. Positive scalar multiplication yields the equivalent condition at any fixed positive radius.",
+      "definitions": "The realization is membership of Complex.exp ((θ : ℂ) * Complex.I) in the spectrum over ℂ of the entrywise complexification of A. This is the unit-radius point of argument theta.",
+      "dependencies": "Section 2.1 and Definition 2.1 supply the complex spectrum, open interval and normalization. The exact support equivalence is preserved by positive scaling.",
+      "hypotheses": "The angle is measured in radians and satisfies both strict bounds. The chosen real matrix has order N and satisfies the exact support equivalence.",
+      "nonvacuity": "The angle range contains pi over two. A two-cycle with both loops admits the real matrix with rows (1, 1) and (−2, −1), which has exact support, trace zero and determinant one, hence eigenvalue i.",
+      "quantifiers": "For each real theta in the open interval, there exists a real matrix that may depend on theta as well as on the graph. The spectrum and support involve that same matrix.",
+      "scope_and_credit": "This uses Michel, O’Donncha and Basu’s per-angle realizability definition with the exact support convention raised in §6. Simultaneous realization is posed separately in §6, paragraph 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each implication concerns a nonempty set of noncycle arcs of a graph of order at least two. The target fixes the affirmative assertion so its Lean negation is the disproof direction.",
+      "clause": "disjunction-of-universal-guarantees",
+      "conclusion": "The registered proposition asks whether at least one named test suffices universally. A proof would establish one guarantee and a disproof must refute both guarantees.",
+      "definitions": "The two disjuncts instantiate the same guarantee predicate with gcdCondition and countCondition, respectively. Each is an implication from its arithmetic test to fullExactAngles after the graph guards.",
+      "dependencies": "The target combines the previously audited graph, arithmetic and matrix predicates. The source link is the sufficient-conditions question in §6 applied to the two tests of §5.2.",
+      "hypotheses": "Each disjunct has the same graph and exact support conventions. Its arithmetic antecedent is the test identified by the corresponding item in the frozen statement.",
+      "nonvacuity": "The cited six-cycle with returns from four and five satisfies both tests and is eligible for each implication. The fixed declaration identifies its missing angle under exact support.",
+      "quantifiers": "Each disjunct universally quantifies over all eligible graphs with a selected cycle. The either-or quantifier sits outside both graph universals and the per-angle matrix witness sits inside each disjunct.",
+      "scope_and_credit": "The authors of arXiv:2612.12926v1 posed the broader extension question. The two-test subquestion is frozen here, and TrureTuring’s fixed six-cycle declaration supplies the matching counterexample. The full classification and the edge-count guarantee have separate scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97b02c47fc27b31a7dbf02c64b5cf83db5860603b0109bf05bb4e6e6537f7fef",
+  "repository": "lean4human/L4H-20261210-165651-F7EB-SpectralAngleDeficitGuaranteesExactSupport",
+  "reviewer_operation": "site-review-CvvzA_GeTk-5U0Pt4sBY0MumAZ4Rss8JFEPuzwM_uZo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audited source is the Original statement and Definitions and assumptions in the frozen README. The seven clauses cover the graph guards and labeling, the one-extra-edge return path and deficit, both arithmetic antecedents, the real exact support equivalence, the per-angle unit eigenvalue, and the outer disjunction of two universal implications. The fixed paper supplies these ingredients in §2.1, Proposition 4.6, §5.2 and the exact support paragraph of §6. The paper poses the umbrella extension question and the registered proposition addresses its two §5.2 tests. The frozen Target contains the affirmative proposition. The upstream six-cycle declaration is credited as a distinct subsequent disproof.",
+  "source_digest": "f652894cc838032743f580f192ddfc517d9cb88ee6d6b96d44221d213b4f1eee",
+  "target_id": "proposition"
+}
