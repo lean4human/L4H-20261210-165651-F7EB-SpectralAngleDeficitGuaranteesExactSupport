@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-165651-F7EB-SpectralAngleDeficitGuaranteesExactSupport",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Section 5.2 gives two sufficient conditions for full spectral-angle realizability when permitted edge weights may vanish. For a finite directed graph with a chosen spanning directed cycle, consider the following tests.\n\n1. The greatest common divisor of the deficits satisfies $d\\mid N$.\n2. The number $m$ of distinct deficits satisfies $m>\\left\\lfloor (N-1)/\\nu(N)\\right\\rfloor$.\n\nWhen every prescribed edge must have nonzero weight, does at least one of these two tests still guarantee full spectral-angle realizability for every such graph? Full realizability means that for every angle $0<\\theta<\\pi$ there exists a real matrix $A$ of exact support with $e^{i\\theta}\\in\\sigma(A)$, where $i$ is the imaginary unit and $\\sigma(A)$ is the complex spectrum.",
+          "title": "Cycle-deficit guarantees for spectral angles with exact support",
+          "value": "The question asks whether either arithmetic test for a spanning directed cycle still guarantees all upper-half-plane spectral angles once every prescribed edge is active."
+        },
+        "zh": {
+          "statement": "第 5.2 节允许规定边的权为零，并给出了谱角完全可实现的两条充分条件。对含有指定有向生成环的有限有向图，考虑以下条件。\n\n1. 亏量的最大公因数 $d$ 满足 $d\\mid N$。\n2. 不同亏量的个数 $m$ 满足 $m>\\left\\lfloor (N-1)/\\nu(N)\\right\\rfloor$。\n\n要求每条规定边的权都非零时，这两条条件中是否至少有一条仍能对所有这类图保证谱角完全可实现？完全可实现指对每个角度 $0<\\theta<\\pi$，都存在一张具有精确支撑的实矩阵 $A$，使得 $e^{i\\theta}\\in\\sigma(A)$，其中 $i$ 为虚数单位，$\\sigma(A)$ 为复谱。",
+          "title": "精确支撑下有向生成环的谱角亏量条件",
+          "value": "此问检验有向生成环的两条亏量条件，在要求每条规定边的权都非零时，是否仍能保证整个上半平面的谱角可实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonas Michel",
+          "Fearghal O’Donncha",
+          "Biswajit Basu"
+        ],
+        "locator": "arXiv:2612.12926v1, §6, final paragraph on exact support, applied to the two deficit-based guarantees of §5.2. 第 6 节末段的精确支撑提问，限于第 5.2 节的两条亏量充分条件。",
+        "path": "README.md",
+        "prior_credit": "Michel, O’Donncha and Basu posed the extension question in §6 and proved the permissive-support guarantees in §5.2. Trureturing contributors give a six-vertex graph that meets both deficit conditions and excludes $\\pi/2$ under exact support. This answers the two deficit extensions negatively.",
+        "revision": "f90bf3ba7c3805db541c35269a165e61c9bcf242",
+        "sha256": "f652894cc838032743f580f192ddfc517d9cb88ee6d6b96d44221d213b4f1eee"
+      },
+      "state": "preparing",
+      "target_digest": "8c04c7449d7fbd8ca4011853f10dd5a6d753386c32358d6d91cbb4adb8d7e204"
+    }
+  }
 }
