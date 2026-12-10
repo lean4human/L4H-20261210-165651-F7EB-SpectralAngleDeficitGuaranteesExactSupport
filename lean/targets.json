@@ -24,6 +24,30 @@
           "value": "此问检验有向生成环的两条亏量条件，在要求每条规定边的权都非零时，是否仍能保证整个上半平面的谱角可实现。"
         }
       },
+      "review": {
+        "boundary_cases": "An extra loop has return length zero and deficit N minus one. The count comparison is strict, the least nondivisor is positive, and the real-axis endpoints of the angle range are excluded.",
+        "correspondence": {
+          "conclusion": "The target is the disjunction of the universal gcd-based guarantee and the universal distinct-deficit guarantee. Each guarantee asserts a realizing exact-support matrix for every open upper-half-plane angle.",
+          "correspondence": "The identification N = n + 1 with zero-based labels gives the cycle, return path and graph domain. The universal gcd property, natural quotient and complexified spectrum preserve the remaining definitions.",
+          "definitions": "Deficits come from one extra arc with its forward return path on the chosen cycle. The exact support convention uses a nonzero real entry in row destination and column source precisely on an arc.",
+          "hypotheses": "Use any order N at least two, a selected directed spanning cycle and a nonempty set of extra arcs disjoint from the cycle, including possible loops. Each implication assumes its own arithmetic test.",
+          "reviewer": "site-review-CvvzA_GeTk-5U0Pt4sBY0MumAZ4Rss8JFEPuzwM_uZo",
+          "scope": "The original question’s two §5.2 sufficient conditions are tested directly for arbitrary graphs with a chosen spanning cycle. The registered scope leaves the §5.3 total-edge threshold, general angle classification and additional sign or magnitude limitations as separate questions.",
+          "source_statement": "The fixed v1 paper raises the exact support extension in §6, paragraph 6. This registered subquestion applies it to Proposition 5.2 and the distinct-deficit inequality S5.Ex150."
+        },
+        "dependencies": "The correspondence uses Definition 2.1, the least nondivisor from Proposition 4.6 and §5.2, and the exact support proposal in §6. The proof submission separately imports the fixed TrureTuring declaration.",
+        "domains": "Finite directed graphs with loops permitted, nonempty finite sets of prescribed extra arcs, real matrices and real radian angles strictly between zero and pi.",
+        "evidence": {
+          "audit_sha256": "b06cdccc41561b492058fc2d3ccdc474643e662253da0bb9a0ea55a3ce59ad55",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97b02c47fc27b31a7dbf02c64b5cf83db5860603b0109bf05bb4e6e6537f7fef"
+        },
+        "nonvacuity": "The six-cycle with returns from four and five to one satisfies the graph guards and both antecedents. For any eligible graph the support predicate alone is realized by unit arc weights.",
+        "preparer": "site-publication-f90bf3ba7c3805db541c35269a165e61c9bcf242",
+        "reviewer": "site-review-CvvzA_GeTk-5U0Pt4sBY0MumAZ4Rss8JFEPuzwM_uZo",
+        "source_sha256": "f652894cc838032743f580f192ddfc517d9cb88ee6d6b96d44221d213b4f1eee",
+        "target_digest": "8c04c7449d7fbd8ca4011853f10dd5a6d753386c32358d6d91cbb4adb8d7e204"
+      },
       "source": {
         "authors": [
           "Jonas Michel",
@@ -36,7 +60,7 @@
         "revision": "f90bf3ba7c3805db541c35269a165e61c9bcf242",
         "sha256": "f652894cc838032743f580f192ddfc517d9cb88ee6d6b96d44221d213b4f1eee"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8c04c7449d7fbd8ca4011853f10dd5a6d753386c32358d6d91cbb4adb8d7e204"
     }
   }
